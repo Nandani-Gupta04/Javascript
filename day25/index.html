@@ -1,0 +1,501 @@
+<html>
+    <head>
+        <title>Day 25 Task</title>
+    </head>
+    <body>
+        <section>
+            <h1>Web Storage,sessions and cookies</h1>
+        <h2 id="welcome"></h2>
+<button onclick="forgetMe()">Forget me</button>
+<script>
+    localStorage.setItem("user","Asha");
+    let name = localStorage.getItem("user");
+    if (name === null) {
+    document.getElementById("welcome").textContent = "Hello, stranger";
+  } else {
+    document.getElementById("welcome").textContent = "Welcome back, " + name;
+  }
+  function forgetMe() {
+    localStorage.removeItem("name");
+    document.getElementById("welcome").textContent = "Hello, stranger";
+  }
+
+  console.log(localStorage.getItem("city")); 
+</script>
+</section>
+<!--Task2--> 
+<section><script>
+localStorage.setItem("number", 5);
+localStorage.setItem("dark", false);
+let num = localStorage.getItem("number");
+let dark = localStorage.getItem("dark");
+console.log(typeof num);  
+console.log(typeof dark);
+if (localStorage.getItem("dark") === "true") {
+  console.log("Dark mode ON");
+} else {
+  console.log("Dark mode OFF");
+}
+
+let newNumber = Number(num) + 1;
+console.log(newNumber);
+
+<!--Task3 json objects and arrays--> 
+
+const users={name:"Asha",Skills:["HTML","CSS"]};
+localStorage.setItem("users",name);
+console.log(localStorage.getItem("users"));
+localStorage.setItem("users",JSON.stringify(users));
+let savedStudent = JSON.parse(localStorage.getItem("users"));
+console.log(savedStudent);
+console.log(savedStudent.name);
+
+<!----Task4----> 
+try {
+  let data = JSON.parse("{oops");
+} catch (error) {
+  console.log(error.name);
+  console.log(error.message);
+}
+
+function loadJSON(key, fallback) {
+  try {
+    let data = localStorage.getItem(key);
+
+    if (data === null) {
+      return fallback;
+    }
+
+    return JSON.parse(data);
+
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function saveJSON(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    console.log("Error saving data");
+  }
+}
+
+saveJSON("user", { name: "Asha", age: 20 });
+
+let user = loadJSON("user", {});
+console.log(user);
+
+localStorage.setItem("user", "broken text");
+
+let result = loadJSON("user", { name: "Guest" });
+console.log(result); 
+
+<!--Task 5: localStorage vs sessionStorage-->
+</script>
+</section>
+<section>
+    <h3>Local Counter: <span id="local">0</span></h3>
+<button onclick="increaseLocal()">Increase</button>
+<button onclick="resetLocal()">Reset</button>
+
+<h3>Visits this session: <span id="session">0</span></h3>
+<script>
+    let count = Number(localStorage.getItem("count")) || 0;
+
+  document.getElementById("local").textContent = count;
+
+  function increaseLocal() {
+    count++;
+
+    localStorage.setItem("count", count);
+
+    document.getElementById("local").textContent = count;
+  }
+
+  function resetLocal() {
+    count = 0;
+
+    localStorage.setItem("count", count);
+
+    document.getElementById("local").textContent = count;
+  }
+
+  let visits = Number(sessionStorage.getItem("visits")) || 0;
+
+  visits++;
+
+  sessionStorage.setItem("visits", visits);
+
+  document.getElementById("session").textContent = visits;
+</script>
+</section>
+<!--Task 6: Theme persistence-->
+<section>
+<button id="themeBtn" onclick="changeTheme()">Dark Mode</button>
+
+<script>
+  let theme = localStorage.getItem("theme");
+
+  function applyTheme() {
+    document.body.style.backgroundColor =
+      theme === "dark" ? "black" : "white";
+
+    document.body.style.color =
+      theme === "dark" ? "white" : "black";
+
+    document.getElementById("themeBtn").textContent =
+      theme === "dark" ? "Light Mode" : "Dark Mode";
+  }
+
+  function changeTheme() {
+    theme = theme === "dark" ? "light" : "dark";
+
+    localStorage.setItem("theme", theme);
+
+    applyTheme();
+  }
+
+  applyTheme();
+</script>
+</section>
+<!--Task 7: To-do app with state, save, render-->
+<section>
+<h2>To-Do App</h2>
+
+<input id="task" placeholder="Enter task">
+<button onclick="add()">Add</button>
+
+<button onclick="show('all')">All</button>
+<button onclick="show('active')">Active</button>
+<button onclick="show('done')">Done</button>
+
+<ul id="list"></ul>
+<p id="left"></p>
+<button onclick="clearDone()">Clear completed</button>
+
+<script>
+let todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+function save() {
+  localStorage.setItem("todos", JSON.stringify(todos));
+}
+
+function render(filter = "all") {
+  list.innerHTML = "";
+
+  todos.forEach((t, i) => {
+    if (filter === "active" && t.done) return;
+    if (filter === "done" && !t.done) return;
+
+    let li = document.createElement("li");
+    let span = document.createElement("span");
+    span.textContent = t.text;
+    span.style.textDecoration = t.done ? "line-through" : "none";
+
+    let del = document.createElement("button");
+    del.textContent = "Delete";
+
+    span.onclick = () => {
+      t.done = !t.done;
+      save();
+      render(filter);
+    };
+
+    del.onclick = () => {
+      todos.splice(i, 1);
+      save();
+      render(filter);
+    };
+
+    li.append(span, del);
+    list.append(li);
+  });
+
+  left.textContent = todos.filter(t => !t.done).length + " items left";
+}
+
+function add() {
+  let text = task.value.trim();
+  if (!text) return;
+
+  todos.push({text, done: false});
+  task.value = "";
+  save();
+  render();
+}
+
+function show(f) {
+  render(f);
+}
+
+function clearDone() {
+  todos = todos.filter(t => !t.done);
+  save();
+  render();
+}
+
+render();
+</script>
+
+</section>
+<!--Task 8: Dates-->
+<section>
+    <script>
+let today = new Date();
+
+console.log("Year:", today.getFullYear());
+
+console.log("Month:", today.getMonth() + 1);
+console.log("Day:", today.getDate());
+let days = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday"
+];
+
+console.log("Weekday:", days[today.getDay()]);
+console.log("Time:", today.toLocaleTimeString());
+console.log(
+  today.toLocaleDateString("en-IN", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  })
+);
+
+let endYear = new Date(today.getFullYear(), 11, 31);
+
+let difference = endYear - today;
+
+let daysLeft = Math.ceil(difference / (1000 * 60 * 60 * 24));
+
+console.log("Days left:", daysLeft);
+let birthDate = new Date(2005, 5, 15);
+
+let age = today.getFullYear() - birthDate.getFullYear();
+
+let birthdayNotPassed =
+  today.getMonth() < birthDate.getMonth() ||
+  (today.getMonth() === birthDate.getMonth() &&
+   today.getDate() < birthDate.getDate());
+
+if (birthdayNotPassed) {
+  age--;
+}
+
+console.log("Age:", age);
+
+let futureDate = new Date(today);
+futureDate.setDate(today.getDate() + 30);
+
+console.log("After 30 days:", futureDate);
+
+let d = new Date(2026, 12, 25);
+
+console.log(d);
+console.log(d.getMonth());
+</script>
+<!--Task 9: Timers-->
+<h1>Timers</h1>
+
+<h2 id="clock"></h2>
+
+<button onclick="copyText()">Copy</button>
+<p id="message"></p>
+
+<h2 id="countdown">10</h2>
+
+<button onclick="startTimer()">Start</button>
+<button onclick="stopTimer()">Stop</button>
+
+<script>
+  function showClock() {
+    let time = new Date().toLocaleTimeString();
+
+    document.getElementById("clock").textContent = time;
+  }
+
+  showClock();
+
+  setInterval(showClock, 1000);
+  let messageTimer;
+
+  function copyText() {
+    document.getElementById("message").textContent = "Copied!";
+
+    clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(function() {
+      document.getElementById("message").textContent = "";
+    }, 2000);
+  }
+  let count2 = 10;
+  let timer;
+
+  function startTimer() {
+    if (timer) return;
+
+    timer = setInterval(function() {
+      document.getElementById("countdown").textContent = count2;
+
+      count2--;
+
+      if (count2 < 0) {
+        stopTimer();
+        document.getElementById("countdown").textContent = "Finished!";
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  
+</script>
+<!--Task 10: FormData-->
+<h2>Student Form</h2>
+
+<form id="studentForm">
+
+  <input name="name" placeholder="Name" required>
+
+  <input name="email" type="email" placeholder="Email" required>
+
+  <p>Gender:</p>
+  <label><input type="radio" name="gender" value="Male"> Male</label>
+  <label><input type="radio" name="gender" value="Female"> Female</label>
+
+  <p>Skills:</p>
+  <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+  <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+  <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+
+  <p>Course:</p>
+  <select name="course">
+    <option value="BCA">BCA</option>
+    <option value="BBA">BBA</option>
+    <option value="MCA">MCA</option>
+  </select>
+
+  <button>Submit</button>
+</form>
+
+<h3>Summary</h3>
+<p id="summary"></p>
+
+<h3>Saved Students</h3>
+<ul id="savedList"></ul>
+
+<script>
+  let form = document.getElementById("studentForm");
+
+  let students = JSON.parse(localStorage.getItem("students")) || [];
+
+  function showStudents() {
+    let list = document.getElementById("savedList");
+
+    list.innerHTML = "";
+
+    students.forEach(function(student) {
+      let li = document.createElement("li");
+
+      li.textContent = student.name + " - " + student.email;
+
+      list.appendChild(li);
+    });
+  }
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let data = new FormData(form);
+
+    let student = Object.fromEntries(data);
+
+    let skills = data.getAll("skills");
+
+    student.skills = skills;
+
+    console.log(student);
+    console.log(skills);
+
+    document.getElementById("summary").textContent =
+      "Name: " + student.name +
+      ", Email: " + student.email +
+      ", Gender: " + student.gender +
+      ", Skills: " + skills.join(", ") +
+      ", Course: " + student.course;
+
+    students.push(student);
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    showStudents();
+
+    form.reset();
+  });
+
+  showStudents();
+</script>
+<!--Task 11: Custom validation-->
+<form id="myForm">
+
+  <input
+    type="password"
+    id="password"
+    placeholder="Enter password"
+    required
+    minlength="8"
+  >
+
+  <p id="error" style="color:red"></p>
+
+  <button>Submit</button>
+
+</form>
+
+<script>
+  let input = document.getElementById("password");
+
+  let error = document.getElementById("error");
+
+  input.addEventListener("input", function() {
+
+    input.setCustomValidity("");
+
+    if (input.validity.valueMissing) {
+      input.setCustomValidity("Password is required");
+    }
+
+    else if (input.validity.tooShort) {
+      input.setCustomValidity("Password must have 8 characters");
+    }
+
+    else if (!/\d/.test(input.value)) {
+      input.setCustomValidity("Password must contain at least one number");
+    }
+
+    error.textContent = input.validationMessage;
+  });
+
+  document.getElementById("myForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (!input.checkValidity()) {
+      error.textContent = input.validationMessage;
+    } else {
+      error.textContent = "Password is valid!";
+    }
+  });
+</script>
+</section>
+    </body>
+</html>
