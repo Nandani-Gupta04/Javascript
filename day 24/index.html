@@ -1,0 +1,128 @@
+<html>
+<head>
+    <title>DOM All 11 Tasks</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        section { border: 1px solid #ccc; padding: 15px; margin: 15px 0; }
+        .highlight { background: yellow; }
+        .big { font-size: 25px; }
+        .hidden { display: none; }
+        .dark { background: black; color: white; }
+        .warning { color: red; }
+        .done { text-decoration: line-through; color: gray; }
+        .card { border: 1px solid gray; padding: 10px; margin: 10px; }
+        #box, #colorBox { background: lightblue; padding: 25px; }
+        #parent { background: lightgreen; padding: 25px; }
+        #child { background: orange; padding: 20px; }
+    </style>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<h1>JavaScript DOM Practice</h1>
+
+<section>
+<h2>Task 1: Selecting Elements</h2>
+<h1 id="title">JavaScript DOM</h1>
+<p class="note">First note</p>
+<p class="note">Second note</p>
+<p class="note">Third note</p>
+<ul>
+<li>Apple</li><li>Banana</li><li>Mango</li><li>Orange</li>
+</ul>
+</section>
+
+<section>
+<h2>Task 2: textContent and innerHTML</h2>
+<h3 id="heading">Old Heading</h3>
+<p id="p1">First paragraph</p>
+<p id="p2">Second paragraph</p>
+<input id="username" value="Asha">
+</section>
+
+<section>
+<h2>Task 3: Attributes and Dataset</h2>
+<img id="photo" width="150" alt="">
+<br>
+<a id="link">Visit Google</a>
+<br>
+<button id="disableBtn">Disable Me</button>
+<div id="user">User Information</div>
+</section>
+
+<section>
+<h2>Task 4: Styles and Classes</h2>
+<p id="stylePara">Hello JavaScript</p>
+<div id="box">This is a box</div>
+<button id="darkBtn">Dark Mode</button>
+</section>
+
+<section>
+<h2>Task 5: Click Counter</h2>
+<h3>Count: <span id="count">0</span></h3>
+<button id="plus">+</button>
+<button id="reset">Reset</button>
+<p id="counterMessage"></p>
+</section>
+
+<section>
+<h2>Task 6: Create and Remove Elements</h2>
+<input id="itemInput" placeholder="Enter item">
+<button id="addBtn">Add</button>
+<p id="error"></p>
+<ul id="itemList"></ul>
+</section>
+
+<section>
+<h2>Task 7: Events and Event Object</h2>
+<button id="clickBtn">Click Me</button>
+<input id="keyInput" placeholder="Press Enter">
+<ul id="keyList"></ul>
+<div id="colorBox">Hover Me</div>
+<h3>Event Bubbling</h3>
+<div id="parent">Parent
+    <div id="child">Child</div>
+</div>
+</section>
+
+<section>
+<h2>Task 8: Live Input</h2>
+<textarea id="messageInput" maxlength="100"></textarea>
+<p id="counterText">0 / 100</p>
+<input type="password" id="password" placeholder="Password">
+<label>
+<input type="checkbox" id="showPassword"> Show Password
+</label>
+</section>
+
+<section>
+<h2>Task 9: Event Delegation</h2>
+<ul id="todoList">
+<li>HTML</li>
+<li>CSS</li>
+<li>JavaScript</li>
+<li>React</li>
+<li>Node.js</li>
+</ul>
+<button id="newItem">Add New Item</button>
+</section>
+
+<section>
+<h2>Task 10: Build From Data</h2>
+<input id="search" placeholder="Search products">
+<div id="products"></div>
+<p id="noResults" class="hidden">No results</p>
+</section>
+
+<section>
+<h2>Task 11: Debug Challenge</h2>
+<button id="debugBtn">Click</button>
+<p id="out"></p>
+<div class="item">A</div>
+<div class="item">B</div>
+<form id="myForm">
+<input id="name" placeholder="Enter name">
+<button type="submit">Send</button>
+</form>
+</section>
+</body>
